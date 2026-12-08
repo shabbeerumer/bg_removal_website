@@ -18,11 +18,11 @@ A modern, professional web application that removes backgrounds from images usin
 
 ## Technologies Used
 
-- HTML5
-- CSS3 (with modern features like CSS Variables)
-- JavaScript (ES6+)
+- HTML5 & Canvas API
+- CSS3 (CSS Variables, Flexbox, Grid)
+- JavaScript (ES6+ Modules)
 - Bootstrap 5.3.3
-- [Remove.bg API](https://www.remove.bg/api)
+- [`@huggingface/transformers`](https://huggingface.co/docs/transformers.js) + `briaai/RMBG-1.4` (100% Free Client-Side AI)
 - Google Fonts (Inter)
 
 ## Getting Started
@@ -30,23 +30,12 @@ A modern, professional web application that removes backgrounds from images usin
 ### Prerequisites
 
 - A modern web browser
-- An API key from [Remove.bg](https://www.remove.bg/api)
+- A local or static web server (e.g., VS Code Live Server, `npx serve`, or Python `http.server`) — required for ES modules
 
 ### Installation
 
-1. Clone the repository:
-```bash
-git clone https://github.com/shabbeerumer/background-remover-pro.git
-cd background-remover-pro
-```
-
-2. Replace the API key in `index.html` (`REMOVE_BG_API_KEY`):
-```javascript
-const REMOVE_BG_API_KEY = "your-api-key-here";
-```
-> **Security Note:** For production deployments, proxy Remove.bg API calls through a backend server or serverless function so your API key is not exposed in client-side code.
-
-3. Open `index.html` in your web browser or serve it using a local development server.
+1. Clone or download the repository.
+2. Serve the folder with any static server and open `index.html` in your browser. No API key is required!
 
 ## Usage
 
@@ -90,16 +79,14 @@ background-remover-pro/
 - Fade-in animations for results
 - Interactive state changes
 
-## API Usage
+## AI Processing
 
-This project uses the Remove.bg API for background removal. The free API has the following limitations:
+This project runs **100% client-side AI** in the user's browser using `@huggingface/transformers` (`briaai/RMBG-1.4`), meaning:
 
-- 50 API calls per month
-- Maximum image size: 10MB
-- Output image resolution: 0.25 megapixels
-- PNG output format
-
-For higher limits and resolution, consider upgrading to a paid API plan.
+- **Zero API costs** and **unlimited usage**
+- **Privacy-friendly**: images never leave the user's device
+- Supports **Transparent**, **Studio White**, **Passport Blue**, **Soft Gray**, and **Custom** backgrounds
+- Includes **E-Commerce (1000×1000)** and **Passport (35×45mm)** output presets
 
 ## Browser Support
 

@@ -4,7 +4,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Background Remover Pro</title>
+    <title>Background Remover Pro — Free AI Photo Studio</title>
+    <meta name="description" content="Free unlimited AI background remover running privately in your browser. Create transparent PNGs, e-commerce white background product photos, and passport 4x6 print sheets.">
+    <meta name="keywords" content="background remover, free background remover, passport photo maker, white background product photo, AI photo studio">
+    <meta property="og:title" content="Background Remover Pro — Free AI Photo Studio">
+    <meta property="og:description" content="Remove image backgrounds 100% free in your browser. Studio White, Passport Blue, E-Commerce 1000x1000, and 4x6 Print Sheets.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M20 42l8-10 6 7 8-12 8 15H14z' fill='%23fff'/%3E%3Ccircle cx='24' cy='22' r='5' fill='%23A5B4FC'/%3E%3C/svg%3E">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
@@ -15,9 +21,10 @@
         <div class="container">
             <div class="row justify-content-center text-center">
                 <div class="col-lg-8">
+                    <span class="hero-badge">100% Free &amp; Unlimited • Runs Privately in Your Browser</span>
                     <h1 class="hero-title">Remove Background Like Magic</h1>
-                    <p class="hero-subtitle">Professional background removal powered by AI - fast, accurate, and easy to
-                        use.</p>
+                    <p class="hero-subtitle">AI Photo Studio for E-Commerce, Passport Photos &amp; Creators — no signup,
+                        no watermarks, zero limits.</p>
                 </div>
             </div>
         </div>
@@ -63,11 +70,23 @@
 
                             <div class="alert alert-danger d-none mb-4" id="status-alert" role="alert"></div>
 
+                            <div class="progress-wrapper d-none mb-4" id="progress-wrapper">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="progress-text" id="progress-text">Initializing AI model...</span>
+                                    <span class="progress-percent" id="progress-percent">0%</span>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated" id="progress-bar"
+                                        role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0"
+                                        aria-valuemax="100"></div>
+                                </div>
+                            </div>
+
                             <div class="button-group">
-                                <button type="button" class="btn btn-primary btn-lg" onclick="handleupload()">Remove
+                                <button type="button" class="btn btn-primary btn-lg" id="remove-btn">Remove
                                     Background</button>
-                                <button type="button" class="btn btn-outline-primary btn-lg"
-                                    onclick="downloadfile()">Download Result</button>
+                                <button type="button" class="btn btn-outline-primary btn-lg" id="download-btn">Download
+                                    Result</button>
                             </div>
                         </form>
                     </div>
@@ -77,6 +96,39 @@
             <div class="result-section" id="result-section">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
+                        <div class="studio-controls d-none mb-4" id="studio-controls">
+                            <div class="studio-group">
+                                <span class="studio-label">Background:</span>
+                                <div class="studio-options" id="bg-options">
+                                    <button type="button" class="bg-option active" data-bg="transparent" title="Transparent">
+                                        <span class="swatch swatch-transparent"></span> Transparent
+                                    </button>
+                                    <button type="button" class="bg-option" data-bg="#ffffff" title="Studio White (E-Commerce / Passport)">
+                                        <span class="swatch" style="background:#ffffff;"></span> Studio White
+                                    </button>
+                                    <button type="button" class="bg-option" data-bg="#1d4ed8" title="Passport Blue">
+                                        <span class="swatch" style="background:#1d4ed8;"></span> Passport Blue
+                                    </button>
+                                    <button type="button" class="bg-option" data-bg="#f3f4f6" title="Soft Gray">
+                                        <span class="swatch" style="background:#f3f4f6;"></span> Soft Gray
+                                    </button>
+                                    <label class="bg-option custom-color-option" title="Pick Custom Color">
+                                        <input type="color" id="custom-bg-color" value="#4F46E5">
+                                        <span>Custom</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="studio-group">
+                                <span class="studio-label">Output Size:</span>
+                                <div class="studio-options" id="preset-options">
+                                    <button type="button" class="preset-btn active" data-preset="original">Original</button>
+                                    <button type="button" class="preset-btn" data-preset="square">E-Commerce (1000×1000)</button>
+                                    <button type="button" class="preset-btn" data-preset="passport">Passport (35×45mm)</button>
+                                    <button type="button" class="preset-btn" data-preset="printsheet">4×6 Print Sheet (8 Photos)</button>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="image-preview" id="image-preview">
                             <!-- Images will be inserted here by JavaScript -->
                         </div>
@@ -88,21 +140,41 @@
 
     <footer class="footer">
         <div class="container">
-            <p class="text-center mb-0">&copy; 2026 Background Remover Pro. All rights reserved.</p>
+            <div class="footer-content">
+                <p class="mb-0">&copy; 2026 Background Remover Pro. All rights reserved.</p>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="about.html">About &amp; Contact</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </nav>
+            </div>
         </div>
     </footer>
 
-    <script>
+    <script type="module">
+        import { AutoModel, AutoProcessor, RawImage } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/+esm';
+
+        const MODEL_ID = 'briaai/RMBG-1.4';
         const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
-        // Note: For production deployments, proxy API requests through a backend so the API key is not exposed in client code.
-        const REMOVE_BG_API_KEY = "vPrYtws6qFP5ueneTpmNJpVF";
 
         let imageurl = null;
         let resultOriginalUrl = null;
         let selectedPreviewUrl = null;
+        let cutoutImage = null;
+        let activeBgColor = 'transparent';
+        let activePreset = 'original';
+        let cachedModel = null;
+        let cachedProcessor = null;
 
         const statusAlert = document.getElementById('status-alert');
-        const removeBtn = document.querySelector('.btn-primary');
+        const removeBtn = document.getElementById('remove-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const progressWrapper = document.getElementById('progress-wrapper');
+        const progressText = document.getElementById('progress-text');
+        const progressPercent = document.getElementById('progress-percent');
+        const progressBar = document.getElementById('progress-bar');
+        const studioControls = document.getElementById('studio-controls');
+        const customBgInput = document.getElementById('custom-bg-color');
 
         function showStatusError(message) {
             statusAlert.textContent = message;
@@ -112,6 +184,19 @@
         function clearStatusError() {
             statusAlert.textContent = '';
             statusAlert.classList.add('d-none');
+        }
+
+        function updateProgress(text, percent) {
+            progressWrapper.classList.remove('d-none');
+            progressText.textContent = text;
+            const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+            progressPercent.textContent = clamped + '%';
+            progressBar.style.width = clamped + '%';
+            progressBar.setAttribute('aria-valuenow', clamped);
+        }
+
+        function hideProgress() {
+            progressWrapper.classList.add('d-none');
         }
 
         function validateFile(file) {
@@ -127,9 +212,120 @@
             return true;
         }
 
-        function handleupload() {
+        function loadImageFromBlob(blob) {
+            return new Promise((resolve, reject) => {
+                const tempUrl = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(tempUrl);
+                    resolve(img);
+                };
+                img.onerror = (err) => {
+                    URL.revokeObjectURL(tempUrl);
+                    reject(err);
+                };
+                img.src = tempUrl;
+            });
+        }
+
+        function renderOutputCanvas() {
+            if (!cutoutImage) return;
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            if (activePreset === 'printsheet') {
+                // Standard 4x6 inch print sheet at 300 DPI (1800x1200) with 8 passport photos (4x2)
+                canvas.width = 1800;
+                canvas.height = 1200;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const cols = 4;
+                const rows = 2;
+                const cellW = 413;
+                const cellH = 531;
+                const gapX = Math.floor((canvas.width - cols * cellW) / (cols + 1));
+                const gapY = Math.floor((canvas.height - rows * cellH) / (rows + 1));
+                const photoBg = activeBgColor === 'transparent' ? '#ffffff' : activeBgColor;
+
+                const availW = cellW * 0.96;
+                const availH = cellH * 0.96;
+                const scale = Math.min(availW / cutoutImage.naturalWidth, availH / cutoutImage.naturalHeight);
+                const drawW = cutoutImage.naturalWidth * scale;
+                const drawH = cutoutImage.naturalHeight * scale;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const x = gapX + c * (cellW + gapX);
+                        const y = gapY + r * (cellH + gapY);
+
+                        ctx.fillStyle = photoBg;
+                        ctx.fillRect(x, y, cellW, cellH);
+
+                        const offsetX = x + (cellW - drawW) / 2;
+                        const offsetY = y + (cellH - drawH) / 2;
+                        ctx.drawImage(cutoutImage, offsetX, offsetY, drawW, drawH);
+
+                        ctx.strokeStyle = '#d1d5db';
+                        ctx.lineWidth = 2;
+                        ctx.strokeRect(x, y, cellW, cellH);
+                    }
+                }
+            } else {
+                let targetWidth = cutoutImage.naturalWidth;
+                let targetHeight = cutoutImage.naturalHeight;
+                let paddingRatio = 0;
+
+                if (activePreset === 'square') {
+                    targetWidth = 1000;
+                    targetHeight = 1000;
+                    paddingRatio = 0.06;
+                } else if (activePreset === 'passport') {
+                    targetWidth = 413;
+                    targetHeight = 531;
+                    paddingRatio = 0.02;
+                }
+
+                canvas.width = targetWidth;
+                canvas.height = targetHeight;
+
+                if (activeBgColor !== 'transparent') {
+                    ctx.fillStyle = activeBgColor;
+                    ctx.fillRect(0, 0, targetWidth, targetHeight);
+                }
+
+                const availW = targetWidth * (1 - paddingRatio * 2);
+                const availH = targetHeight * (1 - paddingRatio * 2);
+                const scale = Math.min(availW / cutoutImage.naturalWidth, availH / cutoutImage.naturalHeight);
+                const drawW = cutoutImage.naturalWidth * scale;
+                const drawH = cutoutImage.naturalHeight * scale;
+                const offsetX = (targetWidth - drawW) / 2;
+                const offsetY = (targetHeight - drawH) / 2;
+
+                ctx.drawImage(cutoutImage, offsetX, offsetY, drawW, drawH);
+            }
+
+            canvas.toBlob(function (finalBlob) {
+                if (!finalBlob) return;
+                if (imageurl) URL.revokeObjectURL(imageurl);
+                imageurl = URL.createObjectURL(finalBlob);
+
+                const processedImgEl = document.getElementById('processed-img-el');
+                if (processedImgEl) {
+                    processedImgEl.src = imageurl;
+                    processedImgEl.classList.toggle('has-solid-bg', activeBgColor !== 'transparent' || activePreset === 'printsheet');
+                }
+            }, 'image/png');
+        }
+
+        async function handleupload() {
             clearStatusError();
-            const fileinput = document.getElementById("filepicker").files[0];
+            if (window.location.protocol === 'file:') {
+                showStatusError('Please open this page through a local server (e.g. http://localhost:8080) instead of file:// — browser AI requires HTTP/HTTPS.');
+                return;
+            }
+            const fileinput = document.getElementById('filepicker').files[0];
             if (!fileinput) {
                 showStatusError('Please select an image first.');
                 return;
@@ -138,82 +334,93 @@
                 return;
             }
 
-            const formdata = new FormData();
-            formdata.append("image_file", fileinput);
-            formdata.append("size", "auto");
-
-            // Show loading state
             removeBtn.disabled = true;
             removeBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+            updateProgress('Initializing AI model (first run may take a moment)...', 10);
 
-            fetch('https://api.remove.bg/v1.0/removebg', {
-                method: 'POST',
-                headers: { "X-Api-Key": REMOVE_BG_API_KEY },
-                body: formdata
-            })
-                .then(async function (response) {
-                    if (!response.ok) {
-                        let errorMessage = 'Failed to remove background (HTTP ' + response.status + ').';
-                        try {
-                            const errorData = await response.json();
-                            if (errorData && errorData.errors && errorData.errors.length > 0) {
-                                errorMessage = errorData.errors[0].title || errorMessage;
+            try {
+                if (!cachedProcessor || !cachedModel) {
+                    updateProgress('Loading AI processor...', 5);
+                    cachedProcessor = await AutoProcessor.from_pretrained(MODEL_ID);
+                    cachedModel = await AutoModel.from_pretrained(MODEL_ID, {
+                        progress_callback: (info) => {
+                            if (info && info.status === 'progress' && typeof info.progress === 'number') {
+                                updateProgress('Downloading AI model (cached for future use)...', info.progress);
                             }
-                        } catch (e) {
-                            // Ignore JSON parse errors on non-JSON responses
                         }
-                        throw new Error(errorMessage);
-                    }
-                    return response.blob();
-                })
-                .then(function (blob) {
-                    if (imageurl) URL.revokeObjectURL(imageurl);
-                    if (resultOriginalUrl) URL.revokeObjectURL(resultOriginalUrl);
+                    });
+                }
 
-                    const url = URL.createObjectURL(blob);
-                    imageurl = url;
-                    resultOriginalUrl = URL.createObjectURL(fileinput);
+                updateProgress('Removing background...', 90);
+                const tempImageUrl = URL.createObjectURL(fileinput);
+                let rawImage;
+                try {
+                    rawImage = await RawImage.fromURL(tempImageUrl);
+                } finally {
+                    URL.revokeObjectURL(tempImageUrl);
+                }
 
-                    // Clear previous results
-                    const preview = document.getElementById('image-preview');
-                    preview.innerHTML = '';
+                const { pixel_values } = await cachedProcessor(rawImage);
+                const { output } = await cachedModel({ input: pixel_values });
+                const mask = await RawImage.fromTensor(output[0].mul(255).to('uint8')).resize(rawImage.width, rawImage.height);
 
-                    // Create result container
-                    const resultContainer = document.createElement('div');
-                    resultContainer.className = 'result-container';
+                const cutoutCanvas = document.createElement('canvas');
+                cutoutCanvas.width = rawImage.width;
+                cutoutCanvas.height = rawImage.height;
+                const cutoutCtx = cutoutCanvas.getContext('2d');
 
-                    // Add original image
-                    const originalImg = document.createElement('div');
-                    originalImg.className = 'result-image original';
-                    originalImg.innerHTML = `
-            <h3>Original</h3>
-            <img src="${resultOriginalUrl}" alt="Original image">
-          `;
+                const imgForCanvas = await loadImageFromBlob(fileinput);
+                cutoutCtx.drawImage(imgForCanvas, 0, 0, rawImage.width, rawImage.height);
+                const imageData = cutoutCtx.getImageData(0, 0, rawImage.width, rawImage.height);
+                for (let i = 0; i < mask.data.length; i++) {
+                    imageData.data[4 * i + 3] = mask.data[i];
+                }
+                cutoutCtx.putImageData(imageData, 0, 0);
 
-                    // Add processed image
-                    const processedImg = document.createElement('div');
-                    processedImg.className = 'result-image processed';
-                    processedImg.innerHTML = `
-            <h3>Background Removed</h3>
-            <img src="${url}" alt="Processed image">
-          `;
+                const cutoutBlob = await new Promise((resolve) => cutoutCanvas.toBlob(resolve, 'image/png'));
 
-                    resultContainer.appendChild(originalImg);
-                    resultContainer.appendChild(processedImg);
-                    preview.appendChild(resultContainer);
+                updateProgress('Finalizing studio preview...', 100);
+                cutoutImage = await loadImageFromBlob(cutoutBlob);
 
-                    document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                if (resultOriginalUrl) URL.revokeObjectURL(resultOriginalUrl);
+                resultOriginalUrl = URL.createObjectURL(fileinput);
 
-                    // Reset button state
-                    removeBtn.disabled = false;
-                    removeBtn.textContent = 'Remove Background';
-                })
-                .catch(function (error) {
-                    console.error('Error:', error);
-                    showStatusError(error.message || 'There was an error processing your image. Please try again.');
-                    removeBtn.disabled = false;
-                    removeBtn.textContent = 'Remove Background';
-                });
+                const preview = document.getElementById('image-preview');
+                preview.innerHTML = '';
+
+                const resultContainer = document.createElement('div');
+                resultContainer.className = 'result-container';
+
+                const originalImg = document.createElement('div');
+                originalImg.className = 'result-image original';
+                originalImg.innerHTML = `
+                    <h3>Original</h3>
+                    <img src="${resultOriginalUrl}" alt="Original image">
+                `;
+
+                const processedImg = document.createElement('div');
+                processedImg.className = 'result-image processed';
+                processedImg.innerHTML = `
+                    <h3>Studio Result</h3>
+                    <img id="processed-img-el" src="" alt="Processed image">
+                `;
+
+                resultContainer.appendChild(originalImg);
+                resultContainer.appendChild(processedImg);
+                preview.appendChild(resultContainer);
+
+                studioControls.classList.remove('d-none');
+                renderOutputCanvas();
+
+                document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (error) {
+                console.error('Error:', error);
+                showStatusError(error.message || 'There was an error processing your image. Please try again.');
+            } finally {
+                hideProgress();
+                removeBtn.disabled = false;
+                removeBtn.textContent = 'Remove Background';
+            }
         }
 
         function downloadfile() {
@@ -224,11 +431,41 @@
             }
             const anchorElement = document.createElement('a');
             anchorElement.href = imageurl;
-            anchorElement.download = 'background-removed.png';
+            anchorElement.download = `background-removed-${activePreset}.png`;
             document.body.appendChild(anchorElement);
             anchorElement.click();
             document.body.removeChild(anchorElement);
         }
+
+        removeBtn.addEventListener('click', handleupload);
+        downloadBtn.addEventListener('click', downloadfile);
+
+        // Studio background color controls
+        document.querySelectorAll('#bg-options .bg-option[data-bg]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#bg-options .bg-option').forEach(el => el.classList.remove('active'));
+                btn.classList.add('active');
+                activeBgColor = btn.dataset.bg;
+                renderOutputCanvas();
+            });
+        });
+
+        customBgInput.addEventListener('input', (e) => {
+            document.querySelectorAll('#bg-options .bg-option').forEach(el => el.classList.remove('active'));
+            customBgInput.closest('.bg-option').classList.add('active');
+            activeBgColor = e.target.value;
+            renderOutputCanvas();
+        });
+
+        // Studio size preset controls
+        document.querySelectorAll('#preset-options .preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#preset-options .preset-btn').forEach(el => el.classList.remove('active'));
+                btn.classList.add('active');
+                activePreset = btn.dataset.preset;
+                renderOutputCanvas();
+            });
+        });
 
         // Add drag and drop functionality and file selection feedback
         const uploadArea = document.getElementById('upload-area');
