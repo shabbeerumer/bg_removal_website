@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Free Image to PDF Converter — Background Remover Pro</title>
+    <meta name="description" content="Convert JPG, PNG, and WebP images into a single multi-page PDF document directly in your browser. Choose Portrait or Landscape and custom margins.">
+    <link rel="canonical" href="https://my-background-removal.netlify.app/image-to-pdf.html">
+    <meta property="og:url" content="https://my-background-removal.netlify.app/image-to-pdf.html">
+    <meta property="og:title" content="Free Image to PDF Converter — Background Remover Pro">
+    <meta property="og:description" content="Combine multiple images into a clean multi-page PDF privately in your browser with zero file uploads.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M20 42l8-10 6 7 8-12 8 15H14z' fill='%23fff'/%3E%3Ccircle cx='24' cy='22' r='5' fill='%23A5B4FC'/%3E%3C/svg%3E">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3930977709580999"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg site-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Background Remover Pro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">BG Remover</a></li>
+                    <li class="nav-item"><a class="nav-link" href="image-compressor.html">Image Compressor</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="image-to-pdf.html">Image to PDF</a></li>
+                    <li class="nav-item"><a class="nav-link" href="watermark-tool.html">Watermark &amp; Blur Tool</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Guides &amp; Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <span class="hero-badge">100% Private • Multi-Page PDF Builder</span>
+                    <h1 class="hero-title">Images to PDF Converter</h1>
+                    <p class="hero-subtitle">Combine multiple JPG, PNG, or WebP photos into a clean, print-ready A4 PDF document right inside your browser.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="tool-workspace">
+                <div class="upload-area mb-4" id="pdf-upload-area">
+                    <label for="pdf-files" class="upload-label">
+                        <div class="upload-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M7.646 5.146a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708z" />
+                                <path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383" />
+                            </svg>
+                            <p class="mb-0">Drop multiple images here or click to select</p>
+                            <span class="upload-hint">Add as many JPG, PNG, or WebP pages as you need</span>
+                        </div>
+                    </label>
+                    <input type="file" id="pdf-files" class="visually-hidden" accept="image/*" multiple>
+                </div>
+
+                <div class="row g-3 align-items-end mb-4">
+                    <div class="col-md-4">
+                        <label for="pdf-orientation" class="form-label fw-semibold">Page Orientation</label>
+                        <select id="pdf-orientation" class="form-select">
+                            <option value="portrait" selected>Portrait (Vertical A4)</option>
+                            <option value="landscape">Landscape (Horizontal A4)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="pdf-margin" class="form-label fw-semibold">Page Margin</label>
+                        <select id="pdf-margin" class="form-select">
+                            <option value="10" selected>Standard (10mm)</option>
+                            <option value="20">Wide (20mm)</option>
+                            <option value="0">Borderless (0mm)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="button" id="pdf-generate" class="btn btn-primary btn-lg" disabled>Generate &amp; Download PDF</button>
+                    </div>
+                </div>
+
+                <div id="pdf-alert" class="alert alert-danger d-none mb-3" role="alert"></div>
+                <div id="pdf-list" class="pdf-thumb-grid"></div>
+            </div>
+
+            <section class="info-section" aria-labelledby="pdf-guide-heading">
+                <div class="section-header text-center">
+                    <h2 id="pdf-guide-heading" class="section-title">How to Convert Images to PDF Online</h2>
+                    <p class="section-subtitle">Turn scanned documents, receipts, ID cards, and assignments into one organized PDF file.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="info-card h-100">
+                            <span class="step-number">1</span>
+                            <h3>Select Multiple Images</h3>
+                            <p>Pick or drag multiple JPG, PNG, or WebP images at once. Each image becomes one crisp page in your PDF document.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-card h-100">
+                            <span class="step-number">2</span>
+                            <h3>Reorder &amp; Set Layout</h3>
+                            <p>Move pages left or right to arrange the exact reading order, remove unwanted pages, and choose Portrait or Landscape A4 orientation with custom margins.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-card h-100">
+                            <span class="step-number">3</span>
+                            <h3>Export Instantly</h3>
+                            <p>Click Generate &amp; Download PDF to build your document locally using jsPDF—fast, free, and completely private.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-section" aria-labelledby="pdf-faq-heading">
+                <div class="section-header text-center">
+                    <h2 id="pdf-faq-heading" class="section-title">Image to PDF FAQ</h2>
+                    <p class="section-subtitle">Answers to common questions about creating PDFs from photos.</p>
+                </div>
+                <div class="faq-list">
+                    <article class="faq-item">
+                        <h3>Are my sensitive documents uploaded to a server?</h3>
+                        <p>No. Unlike online PDF converters that upload your ID cards, bank statements, or notes to cloud servers, our converter builds the PDF 100% inside your browser.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3>How can I reduce the final PDF file size?</h3>
+                        <p>If your phone camera photos are very large (5–10MB each), run them through our <a href="image-compressor.html">Image Compressor</a> first at 75%–80% quality, then merge them here for a lightweight PDF under 1MB.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3>Is there any limit on how many pages I can add?</h3>
+                        <p>There are no artificial limits or watermarks. You can add as many images as your device's browser memory comfortably handles.</p>
+                    </article>
+                    <article class="faq-item">
+                        <h3>Can I remove shadows or background clutter before making a PDF?</h3>
+                        <p>Yes! Use our <a href="index.html">AI Background Remover</a> or <a href="watermark-tool.html">Watermark &amp; Blur Tool</a> to clean up photos before exporting them to PDF.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="mb-0">&copy; 2026 Background Remover Pro. All rights reserved.</p>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="index.html">BG Remover</a>
+                    <a href="image-compressor.html">Image Compressor</a>
+                    <a href="image-to-pdf.html">Image to PDF</a>
+                    <a href="watermark-tool.html">Watermark &amp; Blur Tool</a>
+                    <a href="blog.html">Guides &amp; Blog</a>
+                    <a href="about.html">About &amp; Contact</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+        const fileInput = document.getElementById('pdf-files');
+        const uploadArea = document.getElementById('pdf-upload-area');
+        const pdfList = document.getElementById('pdf-list');
+        const generateBtn = document.getElementById('pdf-generate');
+        const orientationSelect = document.getElementById('pdf-orientation');
+        const marginSelect = document.getElementById('pdf-margin');
+        const alertBox = document.getElementById('pdf-alert');
+
+        let pages = [];
+
+        function showErr(msg) {
+            alertBox.textContent = msg;
+            alertBox.classList.remove('d-none');
+        }
+        function clearErr() {
+            alertBox.classList.add('d-none');
+        }
+
+        function renderPages() {
+            pdfList.innerHTML = '';
+            generateBtn.disabled = pages.length === 0;
+
+            pages.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'pdf-thumb-card';
+                card.innerHTML = `
+                    <img src="${item.url}" alt="${item.name}">
+                    <div class="small fw-semibold text-truncate">${idx + 1}. ${item.name}</div>
+                    <div class="d-flex justify-content-center gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="left" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>&larr;</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="right" data-idx="${idx}" ${idx === pages.length - 1 ? 'disabled' : ''}>&rarr;</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-act="remove" data-idx="${idx}">&times;</button>
+                    </div>
+                `;
+                pdfList.appendChild(card);
+            });
+        }
+
+        pdfList.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-act]');
+            if (!btn) return;
+            const idx = parseInt(btn.dataset.idx, 10);
+            const act = btn.dataset.act;
+
+            if (act === 'remove') {
+                URL.revokeObjectURL(pages[idx].url);
+                pages.splice(idx, 1);
+            } else if (act === 'left' && idx > 0) {
+                [pages[idx - 1], pages[idx]] = [pages[idx], pages[idx - 1]];
+            } else if (act === 'right' && idx < pages.length - 1) {
+                [pages[idx + 1], pages[idx]] = [pages[idx], pages[idx + 1]];
+            }
+            renderPages();
+        });
+
+        function addFiles(fileList) {
+            clearErr();
+            Array.from(fileList).forEach(file => {
+                if (file.type && file.type.startsWith('image/')) {
+                    pages.push({
+                        file,
+                        name: file.name,
+                        url: URL.createObjectURL(file)
+                    });
+                }
+            });
+            renderPages();
+        }
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                addFiles(fileInput.files);
+                fileInput.value = '';
+            }
+        });
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(ev => {
+            uploadArea.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); });
+        });
+        uploadArea.addEventListener('dragover', () => uploadArea.classList.add('highlight'));
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('highlight'));
+        uploadArea.addEventListener('drop', e => {
+            uploadArea.classList.remove('highlight');
+            if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+        });
+
+        function loadImageAsDataUrl(url) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    c.width = img.naturalWidth;
+                    c.height = img.naturalHeight;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.drawImage(img, 0, 0);
+                    resolve({ dataUrl: c.toDataURL('image/jpeg', 0.92), w: img.naturalWidth, h: img.naturalHeight });
+                };
+                img.onerror = reject;
+                img.src = url;
+            });
+        }
+
+        generateBtn.addEventListener('click', async () => {
+            clearErr();
+            if (!pages.length) return;
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showErr('PDF library failed to load. Please refresh the page and try again.');
+                return;
+            }
+
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Generating PDF...';
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const orientation = orientationSelect.value;
+                const margin = parseInt(marginSelect.value, 10);
+                const doc = new jsPDF({ orientation, unit: 'mm', format: 'a4' });
+                const pageW = doc.internal.pageSize.getWidth();
+                const pageH = doc.internal.pageSize.getHeight();
+                const availW = pageW - margin * 2;
+                const availH = pageH - margin * 2;
+
+                for (let i = 0; i < pages.length; i++) {
+                    if (i > 0) doc.addPage();
+                    const { dataUrl, w, h } = await loadImageAsDataUrl(pages[i].url);
+                    const ratio = Math.min(availW / w, availH / h);
+                    const drawW = w * ratio;
+                    const drawH = h * ratio;
+                    const x = (pageW - drawW) / 2;
+                    const y = (pageH - drawH) / 2;
+                    doc.addImage(dataUrl, 'JPEG', x, y, drawW, drawH);
+                }
+
+                doc.save('converted-images.pdf');
+            } catch (err) {
+                console.error(err);
+                showErr('Could not generate PDF. Please check your selected images and try again.');
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.textContent = 'Generate & Download PDF';
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
